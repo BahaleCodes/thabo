@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { SquarePeriod, buttonClass, ButtonArrow } from "@/app/components/ui";
 
 const navLinks = [
   { label: "About", href: "about" },
@@ -13,82 +14,150 @@ const navLinks = [
   { label: "Contact", href: "contact" },
 ];
 
+const EMAIL = "mollo.t.mponya@gmail.com";
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id: string) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKey);
+      openRef.current?.focus();
+    };
+  }, [menuOpen]);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 border-b transition-colors duration-base ease-standard ${
         scrolled
-          ? "bg-cream/95 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
+          ? "border-rule bg-paper/[0.92] backdrop-blur-md"
+          : "border-transparent bg-paper"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <button
-          onClick={() => scrollTo("hero")}
-          className="text-lg font-semibold tracking-tight text-charcoal hover:text-amber transition-colors"
+      <nav
+        aria-label="Primary"
+        className="page-x flex h-16 items-center justify-between lg:h-[4.5rem]"
+      >
+        <a
+          href="#hero"
+          className="font-display text-xl font-extrabold tracking-[-0.045em] text-ink"
         >
-          TM
-        </button>
+          Thabo Mponya
+          <SquarePeriod />
+        </a>
 
-        {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden items-center gap-9 lg:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <button
-                onClick={() => scrollTo(link.href)}
-                className="text-sm font-medium text-slate hover:text-charcoal transition-colors"
+              <a
+                href={`#${link.href}`}
+                className="drawn-link py-1 text-small font-medium text-ink"
               >
                 {link.label}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
 
-        {/* Mobile hamburger */}
+        <a href="#contact" className={`${buttonClass("primary")} hidden lg:inline-flex lg:w-auto`}>
+          Get in touch
+          <ButtonArrow />
+        </a>
+
         <button
-          className="md:hidden text-charcoal"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          ref={openRef}
+          type="button"
+          className="flex h-11 w-11 items-center justify-center border border-ink text-ink transition-colors duration-fast hover:bg-ink hover:text-paper lg:hidden"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+          <Menu size={20} aria-hidden="true" />
         </button>
       </nav>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-cream/95 backdrop-blur-md border-t border-warmgrey"
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[60] flex flex-col bg-paper lg:hidden"
           >
-            <ul className="px-6 py-4 space-y-4">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <button
-                    onClick={() => scrollTo(link.href)}
-                    className="text-sm font-medium text-slate hover:text-charcoal transition-colors"
+            <div className="page-x flex h-16 shrink-0 items-center justify-between border-b border-rule">
+              <span className="font-display text-xl font-extrabold tracking-[-0.045em]">
+                Thabo Mponya
+                <SquarePeriod />
+              </span>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+                className="flex h-11 w-11 items-center justify-center border border-ink text-ink"
+              >
+                <X size={20} aria-hidden="true" />
+              </button>
+            </div>
+
+            <ul className="page-x flex-1 overflow-y-auto py-4">
+              {navLinks.map((link, i) => (
+                <li key={link.href} className="border-b border-rule">
+                  <a
+                    href={`#${link.href}`}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-baseline gap-5 py-4 font-display text-[2rem] font-extrabold leading-none tracking-[-0.045em] text-ink"
                   >
+                    <span className="label text-ink-soft">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
+
+            <div className="page-x shrink-0 space-y-4 border-t border-ink py-6">
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className={buttonClass("primary")}
+              >
+                Get in touch
+                <ButtonArrow />
+              </a>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="label flex min-h-11 items-center text-ink-soft"
+              >
+                {EMAIL}
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

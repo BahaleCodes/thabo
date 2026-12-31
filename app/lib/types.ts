@@ -20,6 +20,7 @@ export interface MainData {
 export interface AboutData {
   heading: string;
   paragraphs: string[];
+  pillars: string[];
   quote: { text: string };
 }
 

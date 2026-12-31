@@ -2,6 +2,127 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    @apply bg-lime text-ink;
+  }
+
+  /* 2px ink outline, 3px offset, lime ring. Dark areas swap the ink for paper. */
+  :focus-visible {
+    outline: 2px solid theme("colors.ink");
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px theme("colors.lime");
+  }
+
+  .on-ink :focus-visible {
+    outline-color: theme("colors.paper");
+  }
+}
+
+@layer components {
+  .page-x {
+    @apply mx-auto w-full max-w-page px-gutter;
+  }
+
+  .label {
+    @apply font-mono text-label uppercase;
+  }
+
+  .lead {
+    @apply text-lead text-ink-soft;
+    text-wrap: pretty;
+  }
+
+  /* Underline that draws left to right on hover and focus. */
+  .drawn-link {
+    @apply relative inline-flex items-center;
+  }
+  .drawn-link::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-base ease-out-quart;
+  }
+  .drawn-link:hover::after,
+  .drawn-link:focus-visible::after,
+  .drawn-link[aria-current="true"]::after {
+    @apply scale-x-100;
+  }
+
+  .field {
+    @apply block w-full min-h-12 border border-ink bg-paper px-4 py-3 text-base text-ink placeholder:text-ink-soft transition-colors duration-base ease-standard;
+  }
+  .field:focus-visible {
+    @apply bg-white;
+  }
+}
+
+/* Motion. Entrances only run when JS is present (html.js) and the visitor
+   allows motion, so content is never stuck hidden. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes lift {
+  from {
+    transform: translateY(1rem);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 700ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 700ms cubic-bezier(0.25, 1, 0.5, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .anim-rise {
+    animation: rise 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .anim-lift {
+    animation: lift 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+  .anim-slide-in {
+    animation: slide-in 700ms cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
 }

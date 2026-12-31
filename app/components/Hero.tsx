@@ -1,93 +1,100 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import type { MainData } from "@/app/lib/types";
+import {
+  BracketIndex,
+  Chevron,
+  SquarePeriod,
+  buttonClass,
+  ButtonArrow,
+} from "@/app/components/ui";
+
+// Entrance: the H1 lifts with no fade; everything else rises with a 90ms stagger.
+const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 function Hero({ data }: { data: MainData }) {
   if (!data) return null;
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section
-      id="hero"
-      className="min-h-[85vh] flex items-center bg-cream py-20 md:py-0"
-    >
-      <div className="max-w-6xl mx-auto px-6 w-full">
-        <div className="grid md:grid-cols-[1.4fr_1fr] gap-12 md:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="order-2 md:order-1"
+    <section id="hero" className="border-b border-rule">
+      <div className="page-x grid gap-12 pb-section pt-12 lg:grid-cols-12 lg:gap-8 lg:pt-20">
+        <div className="flex flex-col lg:col-span-7">
+          <div className="anim-rise" style={stagger(0)}>
+            <BracketIndex index="00" label={data.location} />
+          </div>
+
+          <h1
+            className="anim-lift mt-10 font-display text-display font-extrabold text-ink"
           >
-            {/* Amber accent line */}
-            <div className="w-12 h-1 bg-amber mb-8" />
+            {data.name}
+            <SquarePeriod />
+          </h1>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-charcoal leading-tight">
-              {data.name}
-            </h1>
+          <p
+            style={stagger(1)}
+            className="anim-rise mt-8 font-display text-h3 font-bold text-ink"
+          >
+            {data.title}
+          </p>
 
-            <p className="mt-4 text-lg md:text-xl font-medium text-amber">
-              {data.title}
-            </p>
+          <p style={stagger(2)} className="anim-rise lead mt-5 max-w-xl">
+            {data.tagline}
+          </p>
 
-            <p className="mt-6 text-base md:text-lg text-slate max-w-xl leading-relaxed">
-              {data.tagline}
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <button
-                onClick={scrollToContact}
-                className="px-6 py-3 bg-charcoal text-cream text-sm font-medium rounded hover:bg-slate transition-colors"
+          <div
+            style={stagger(3)}
+            className="anim-rise mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+          >
+            <a href="#contact" className={buttonClass("primary")}>
+              Get in touch
+              <ButtonArrow />
+            </a>
+            {data.resumedownload && (
+              <a
+                href={data.resumedownload}
+                download="Thabo_Mponya_CV_Modern.pdf"
+                className={buttonClass("secondary")}
               >
-                Get in Touch
-              </button>
-              {data.resumedownload && (
-                <a
-                  href={data.resumedownload}
-                  download="Thabo_Mponya_CV_Modern.pdf"
-                  className="px-6 py-3 border border-charcoal text-charcoal text-sm font-medium rounded hover:bg-charcoal hover:text-cream transition-colors"
-                >
-                  Download CV
-                </a>
-              )}
-            </div>
-          </motion.div>
+                Download CV
+                <ButtonArrow />
+              </a>
+            )}
+          </div>
+        </div>
 
-          {/*
-            Rendered as a real <img> (not next/image) so the indexable URL is the
-            descriptive, human-readable path that the image sitemap and the
-            Person/ImageObject structured data both point at. Google Images keys
-            off the src in the HTML; a /_next/image?url=... wrapper buries the
-            filename in a query string and splits the signal.
-          */}
-          <motion.figure
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
-            className="order-1 md:order-2 m-0 justify-self-start md:justify-self-end"
-          >
+        {/*
+          Rendered as a real <img> (not next/image) so the indexable URL is the
+          descriptive, human-readable path that the image sitemap and the
+          Person/ImageObject structured data both point at. Google Images keys
+          off the src in the HTML; a /_next/image?url=... wrapper buries the
+          filename in a query string and splits the signal.
+        */}
+        <figure
+          style={stagger(2)}
+          className="anim-rise m-0 w-full max-w-md lg:col-span-5 lg:max-w-none lg:justify-self-end"
+        >
+          <div className="relative border border-ink bg-paper-deep">
             <img
               src="/images/thabo-mponya.jpg"
               srcSet="/images/thabo-mponya-400.jpg 400w, /images/thabo-mponya-640.jpg 640w, /images/thabo-mponya-800.jpg 800w, /images/thabo-mponya.jpg 1001w"
-              sizes="(max-width: 768px) 60vw, 340px"
+              sizes="(max-width: 1024px) 90vw, 40vw"
               width={1001}
               height={1001}
               alt="Thabo Mponya, Azure administrator and software engineer based in Johannesburg, South Africa"
               title="Thabo Mponya"
               fetchPriority="high"
               decoding="async"
-              className="w-48 md:w-full md:max-w-[340px] aspect-square object-cover rounded-lg border border-warmgrey shadow-sm"
+              className="block aspect-square w-full object-cover object-top grayscale-[35%] lg:aspect-[4/5]"
             />
-            <figcaption className="sr-only">
-              Portrait of Thabo Mponya, Azure administrator and software engineer
-              in Johannesburg, South Africa.
-            </figcaption>
-          </motion.figure>
-        </div>
+            <Chevron
+              echoes={2}
+              className="absolute -bottom-px -right-px h-16 border-l border-t border-ink bg-paper p-3 sm:h-20"
+            />
+          </div>
+          <figcaption className="label mt-3 flex justify-between gap-4 text-ink-soft">
+            <span className="text-ink">Fig. 01</span>
+            <span className="text-right">Portrait, Johannesburg</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

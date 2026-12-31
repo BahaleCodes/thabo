@@ -16,7 +16,7 @@ export default async function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main">
         <Hero data={data.main} />
         <About data={data.about} />
         <Journey data={data.journey} />

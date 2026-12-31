@@ -32,18 +32,20 @@ const resumeData: ResumeData = {
     ],
   },
   about: {
-    heading: "Philosophy & Approach",
+    heading: "Philosophy & approach",
     paragraphs: [
       "I'm an Azure administrator and software engineer. Day to day I keep cloud environments reliable, secure, and cost-aware, and I build the applications that run on them in C#/.NET, JavaScript/TypeScript, and Flutter.",
       "My focus is the craft of engineering: writing clear, maintainable code, automating the boring parts, and understanding the business context before I reach for a solution. I'm deliberately growing toward systems architecture — designing for resilience and growth, not just the next feature.",
       "I care about mentoring, engineering cultures rooted in ownership, and translating technical decisions into outcomes stakeholders can rally behind.",
     ],
+    // One lowercase word per paragraph, shown large beside it.
+    pillars: ["build", "architect", "mentor"],
     quote: {
       text: "Good architecture is earned one well-made decision at a time.",
     },
   },
   journey: {
-    heading: "Career Journey",
+    heading: "Career journey",
     milestones: [
       {
         phase: "Foundation",
@@ -85,7 +87,7 @@ const resumeData: ResumeData = {
     ],
   },
   expertise: {
-    heading: "Domain Expertise",
+    heading: "Domain expertise",
     domains: [
       {
         title: "Azure Administration & Cloud",
@@ -123,7 +125,7 @@ const resumeData: ResumeData = {
     workflow: ["Brainstorm", "Spec", "Plan", "Implement", "Review"],
   },
   projects: {
-    heading: "Featured Work",
+    heading: "Featured work",
     repos: [
       {
         slug: "Julius",

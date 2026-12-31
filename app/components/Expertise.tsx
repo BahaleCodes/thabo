@@ -1,54 +1,63 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Cloud, Code2, Network, Users, type LucideIcon } from "lucide-react";
 import type { ExpertiseData } from "@/app/lib/types";
+import { Reveal, SectionHeader } from "@/app/components/ui";
+
+const icons: LucideIcon[] = [Cloud, Code2, Network, Users];
 
 function Expertise({ data }: { data: ExpertiseData }) {
   if (!data) return null;
 
   return (
-    <section id="expertise" className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-2xl md:text-3xl font-bold text-charcoal mb-16"
-        >
-          {data.heading}
-        </motion.h2>
+    <section id="expertise" className="border-b border-rule py-section">
+      <div className="page-x">
+        <SectionHeader
+          index="03"
+          label="Expertise"
+          heading={data.heading}
+          lead="Four areas I work across, from the cloud platform up to how a team ships."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {data.domains.map((domain, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="p-8 rounded-lg border border-warmgrey bg-cream/50 hover:shadow-md transition-shadow"
-            >
-              <h3 className="text-lg font-semibold text-charcoal mb-3">
-                {domain.title}
-              </h3>
-
-              <p className="text-sm text-slate leading-relaxed mb-6">
-                {domain.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {domain.skills.map((skill, j) => (
+        {/* Cards share hairlines instead of sitting apart with gaps. */}
+        <div className="mt-16 grid border-l border-t border-rule sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          {data.domains.map((domain, i) => {
+            const Icon = icons[i % icons.length];
+            return (
+              <Reveal key={i} className="h-full" delay={i * 0.09}>
+                <article className="group relative flex h-full flex-col border-b border-r border-rule px-6 py-10">
                   <span
-                    key={j}
-                    className="px-3 py-1 text-xs font-medium text-slate bg-warmgrey/60 rounded-full"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+                    aria-hidden="true"
+                    className="absolute left-0 top-0 h-1 w-full origin-left scale-x-0 bg-lime transition-transform duration-slow ease-out-quart group-hover:scale-x-100"
+                  />
+                  <div className="flex items-start justify-between">
+                    <span className="label text-ink-soft">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <Icon size={40} strokeWidth={1.25} aria-hidden="true" />
+                  </div>
+
+                  <h3 className="mt-10 font-display text-h3 font-bold">
+                    {domain.title}
+                  </h3>
+                  <p className="mt-4 text-small text-ink-soft">
+                    {domain.description}
+                  </p>
+
+                  <div className="mt-auto pt-8">
+                    <div className="border-t border-rule pt-5">
+                      <p className="label text-ink-soft">Toolkit</p>
+                      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.8125rem] text-ink">
+                        {domain.skills.map((skill) => (
+                          <li key={skill}>{skill}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

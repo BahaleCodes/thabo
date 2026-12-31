@@ -1,78 +1,217 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { JourneyData } from "@/app/lib/types";
+import { Chevron, Reveal, SectionHeader, ButtonArrow } from "@/app/components/ui";
 
+const EASE_OUT_QUART = [0.25, 1, 0.5, 1] as const;
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mql = window.matchMedia(DESKTOP_QUERY);
+      mql.addEventListener("change", onChange);
+      return () => mql.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false
+  );
+}
+
+// Left offset of column i in a 3-up grid with a 2rem gap, so rail markers sit
+// exactly above each stage's trigger.
+const columnStart = (i: number, count: number) =>
+  `calc(${i} * (100% + 2rem) / ${count})`;
+
+// Approach-style stepper: one stage open at a time. Horizontal rail on
+// desktop, vertical rail on mobile.
 function Journey({ data }: { data: JourneyData }) {
+  const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
+  const isDesktop = useIsDesktop();
   if (!data) return null;
 
+  const stages = data.milestones;
+
   return (
-    <section id="journey" className="py-24 bg-cream">
-      <div className="max-w-4xl mx-auto px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-2xl md:text-3xl font-bold text-charcoal mb-16"
-        >
-          {data.heading}
-        </motion.h2>
+    <section id="journey" className="border-b border-rule py-section">
+      <div className="page-x">
+        <SectionHeader
+          index="02"
+          label="Journey"
+          heading={data.heading}
+          lead="From client delivery to cloud administration, and onward to systems architecture."
+        />
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-0 md:left-4 top-0 bottom-0 w-px bg-warmgrey" />
+        {/* Desktop rail */}
+        <div className="relative mt-20 hidden lg:block" aria-hidden="true">
+          <div className="h-px w-full bg-rule" />
+          <div
+            className="absolute left-0 top-0 h-px bg-ink transition-[width] duration-slow ease-out-quart"
+            style={{ width: columnStart(active, stages.length) }}
+          />
+          {stages.map((_, i) => (
+            <span
+              key={i}
+              className={`absolute top-0 h-3.5 w-3.5 -translate-y-1/2 border border-ink transition-colors duration-base ${
+                i <= active ? "bg-ink" : "bg-paper"
+              }`}
+              style={{ left: columnStart(i, stages.length) }}
+            />
+          ))}
+          <Chevron
+            className="absolute top-0 ml-6 h-8 -translate-y-1/2 transition-[left] duration-slow ease-out-quart"
+            style={{ left: columnStart(active, stages.length) }}
+          />
+        </div>
 
-          <div className="space-y-16">
-            {data.milestones.map((milestone, i) => (
-              <motion.div
+        <div className="mt-12 lg:mt-16 lg:grid lg:grid-cols-3 lg:gap-8">
+          {stages.map((stage, i) => {
+            const open = i === active;
+            const panelId = `journey-panel-${i}`;
+            const triggerId = `journey-trigger-${i}`;
+            return (
+              <div
                 key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="relative pl-8 md:pl-14"
+                className="relative border-l border-rule pb-10 pl-8 last:pb-0 lg:border-l-0 lg:pb-0 lg:pl-0"
               >
-                {/* Timeline dot */}
-                <div className="absolute left-0 md:left-4 top-1 w-2 h-2 rounded-full bg-amber -translate-x-[3px]" />
-
-                <span className="inline-block text-xs font-semibold uppercase tracking-widest text-amber mb-2">
-                  {milestone.phase}
-                </span>
-
-                <h3 className="text-xl font-semibold text-charcoal">
-                  {milestone.role}
+                {/* Mobile marker */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[7.5px] top-1.5 h-3.5 w-3.5 border border-ink lg:hidden ${
+                    open ? "bg-lime" : i < active ? "bg-ink" : "bg-paper"
+                  }`}
+                />
+                <h3>
+                  <button
+                    id={triggerId}
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setActive(i)}
+                    className="w-full text-left"
+                  >
+                    <span className="label block text-ink-soft">
+                      {String(i + 1).padStart(2, "0")} / {stage.phase}
+                    </span>
+                    <span
+                      className={`mt-3 block font-display text-stage font-extrabold transition-colors duration-base ${
+                        open ? "text-ink" : "text-ink-soft hover:text-ink"
+                      }`}
+                    >
+                      {stage.phase}
+                    </span>
+                  </button>
                 </h3>
 
-                <p className="text-sm font-medium text-slate mt-1">
-                  {milestone.organization}
-                  <span className="mx-2 text-warmgrey">|</span>
-                  {milestone.period}
-                </p>
-
-                <p className="mt-4 text-base text-slate leading-relaxed">
-                  {milestone.summary}
-                </p>
-
-                {milestone.highlights && milestone.highlights.length > 0 && (
-                  <ul className="mt-4 space-y-2">
-                    {milestone.highlights.map((highlight, j) => (
-                      <li
-                        key={j}
-                        className="text-sm text-slate flex items-start gap-2"
+                {/* Mobile panel renders inline under its trigger. */}
+                {!isDesktop && (
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        key="panel"
+                        initial={reduce ? false : { opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={reduce ? undefined : { opacity: 0, height: 0 }}
+                        transition={{ duration: 0.5, ease: EASE_OUT_QUART }}
+                        className="overflow-hidden"
                       >
-                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber shrink-0" />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
+                        <StagePanel
+                          id={panelId}
+                          labelledBy={triggerId}
+                          stage={stage}
+                          next={stages[i + 1]?.phase}
+                          onNext={() => setActive(i + 1)}
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 )}
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            );
+          })}
         </div>
+
+        {/* Desktop panel spans the full width below the rail. */}
+        {isDesktop && (
+        <Reveal>
+          {stages.map((stage, i) =>
+            i === active ? (
+              <div key={i} className="anim-slide-in">
+                <StagePanel
+                  id={`journey-panel-${i}`}
+                  labelledBy={`journey-trigger-${i}`}
+                  stage={stage}
+                  next={stages[i + 1]?.phase}
+                  onNext={() => setActive(i + 1)}
+                  wide
+                />
+              </div>
+            ) : null
+          )}
+        </Reveal>
+        )}
       </div>
     </section>
+  );
+}
+
+function StagePanel({
+  id,
+  labelledBy,
+  stage,
+  next,
+  onNext,
+  wide = false,
+}: {
+  id: string;
+  labelledBy: string;
+  stage: JourneyData["milestones"][number];
+  next?: string;
+  onNext: () => void;
+  wide?: boolean;
+}) {
+  return (
+    <div
+      id={id}
+      role="region"
+      aria-labelledby={labelledBy}
+      className={`mt-6 ${wide ? "mt-12 grid grid-cols-12 gap-8 border-t border-ink pt-10" : ""}`}
+    >
+      <div className={wide ? "col-span-5" : ""}>
+        <p className="font-display text-h3 font-bold">{stage.role}</p>
+        <p className="label mt-3 text-ink-soft">
+          {stage.organization} &middot; {stage.period}
+        </p>
+        <p className="mt-5 text-base text-ink-soft">{stage.summary}</p>
+      </div>
+
+      <div className={wide ? "col-span-6 col-start-7" : "mt-6"}>
+        {stage.highlights?.length > 0 && (
+          <ul className="space-y-3">
+            {stage.highlights.map((highlight, j) => (
+              <li key={j} className="flex items-start gap-3 text-base">
+                <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 bg-ink" />
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {next ? (
+          <button
+            type="button"
+            onClick={onNext}
+            className="group mt-8 inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink"
+          >
+            <span className="drawn-link">Next: {next}</span>
+            <ButtonArrow />
+          </button>
+        ) : null}
+      </div>
+    </div>
   );
 }
 

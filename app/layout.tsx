@@ -1,22 +1,27 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Lora } from "next/font/google";
+import { Manrope, Inter, IBM_Plex_Mono } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
 import resumeData from "@/app/content/resumeData";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
-const lora = Lora({
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-lora",
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -191,15 +196,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${lora.variable}`}>
+    <html
+      lang="en-ZA"
+      suppressHydrationWarning
+      className={`${manrope.variable} ${inter.variable} ${plexMono.variable}`}
+    >
       <head>
-        <meta name="theme-color" content="#FAFAF7" />
+        <meta name="theme-color" content="#F5F5ED" />
+        {/* Lets CSS entrance animations hide content only when JS can reveal it. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-cream font-sans">
+      <body className="min-h-screen">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-lime focus:px-4 focus:py-3 focus:text-small focus:font-semibold focus:text-ink"
+        >
+          Skip to content
+        </a>
         {children}
         {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
         <Analytics />

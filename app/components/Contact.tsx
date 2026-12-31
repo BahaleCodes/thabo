@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Mail, MapPin, FileDown } from "lucide-react";
+import { AlertCircle, Check } from "lucide-react";
 import type { MainData } from "@/app/lib/types";
+import {
+  BracketIndex,
+  Chevron,
+  Reveal,
+  buttonClass,
+  ButtonArrow,
+} from "@/app/components/ui";
 
 function Contact({ data }: { data: MainData }) {
   const [form, setForm] = useState({
@@ -65,132 +71,154 @@ function Contact({ data }: { data: MainData }) {
   };
 
   return (
-    <section id="contact" className="py-24 bg-charcoal text-cream">
-      <div className="max-w-5xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Get in Touch</h2>
-          <p className="text-sm text-cream/70 mb-12 max-w-xl">
-            {data.contactmessage}
-          </p>
+    <section
+      id="contact"
+      className="border-y border-ink bg-lime py-section text-ink"
+    >
+      <div className="page-x grid gap-16 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="lg:col-span-8">
+          <BracketIndex index="06" label="Start here" className="!text-ink" />
+          <h2 className="mt-10 font-display text-contact font-extrabold">
+            Get in touch
+            <span
+              aria-hidden="true"
+              className="ml-[0.06em] inline-block h-[0.16em] w-[0.16em] bg-ink"
+            />
+          </h2>
+          <p className="lead mt-6 max-w-2xl text-ink">{data.contactmessage}</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="md:col-span-2 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <form onSubmit={handleSubmit} className="mt-12 max-w-3xl space-y-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <Field label="Name" htmlFor="contact-name">
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
-                  placeholder="Your Name"
+                  autoComplete="name"
                   required
                   value={form.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-transparent border border-cream/20 rounded text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-amber transition-colors"
+                  className="field"
                 />
+              </Field>
+              <Field label="Email" htmlFor="contact-email">
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
-                  placeholder="Your Email"
+                  autoComplete="email"
                   required
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-transparent border border-cream/20 rounded text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-amber transition-colors"
+                  className="field"
                 />
-              </div>
+              </Field>
+            </div>
+            <Field label="Subject" htmlFor="contact-subject">
               <input
+                id="contact-subject"
                 type="text"
                 name="subject"
-                placeholder="Subject"
                 required
                 value={form.subject}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-transparent border border-cream/20 rounded text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-amber transition-colors"
+                className="field"
               />
+            </Field>
+            <Field label="Message" htmlFor="contact-message">
               <textarea
+                id="contact-message"
                 name="message"
                 rows={6}
-                placeholder="Your Message"
                 required
                 value={form.message}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-transparent border border-cream/20 rounded text-sm text-cream placeholder:text-cream/40 focus:outline-none focus:border-amber transition-colors resize-none"
+                className="field resize-none"
               />
+            </Field>
 
-              <div className="flex items-center gap-4">
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="px-6 py-3 bg-amber text-charcoal text-sm font-medium rounded hover:bg-amber-light transition-colors disabled:opacity-60"
-                >
-                  {status === "sending" ? "Sending..." : "Send Message"}
-                </button>
-
-                {status === "success" && (
-                  <span className="text-sm text-green-400">
-                    Message sent successfully.
-                  </span>
-                )}
-                {status === "error" && (
-                  <span className="text-sm text-red-400">
-                    {errorMessage || "Something went wrong. Please try again."}
-                  </span>
-                )}
-              </div>
-            </form>
-
-            {/* Contact info sidebar */}
-            <div className="space-y-6">
-              <div className="flex items-start gap-3">
-                <Mail size={18} className="text-amber mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-cream/50 mb-1">
-                    Email
-                  </p>
-                  <a
-                    href={`mailto:${data.email}`}
-                    className="text-sm text-cream hover:text-amber transition-colors"
-                  >
-                    {data.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <MapPin size={18} className="text-amber mt-0.5 shrink-0" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-cream/50 mb-1">
-                    Location
-                  </p>
-                  <p className="text-sm text-cream">{data.location}</p>
-                </div>
-              </div>
-
+            <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap">
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className={buttonClass("ink")}
+              >
+                {status === "sending" ? "Sending..." : "Send message"}
+                <ButtonArrow />
+              </button>
               {data.resumedownload && (
-                <div className="flex items-start gap-3">
-                  <FileDown size={18} className="text-amber mt-0.5 shrink-0" />
-                  <div>
-                    <p className="text-xs uppercase tracking-widest text-cream/50 mb-1">
-                      Resume
-                    </p>
-                    <a
-                      href={data.resumedownload}
-                      download="Thabo_Mponya_CV_Modern.pdf"
-                      className="text-sm text-cream hover:text-amber transition-colors"
-                    >
-                      Download CV
-                    </a>
-                  </div>
-                </div>
+                <a
+                  href={data.resumedownload}
+                  download="Thabo_Mponya_CV_Modern.pdf"
+                  className={buttonClass("secondary")}
+                >
+                  Download CV
+                  <ButtonArrow />
+                </a>
               )}
             </div>
-          </div>
-        </motion.div>
+
+            <p role="status" aria-live="polite" className="min-h-6 text-small font-semibold">
+              {status === "success" && (
+                <span className="inline-flex items-center gap-2">
+                  <Check size={16} aria-hidden="true" /> Message sent. I will
+                  get back to you soon.
+                </span>
+              )}
+              {status === "error" && (
+                <span className="inline-flex items-center gap-2">
+                  <AlertCircle size={16} aria-hidden="true" />
+                  {errorMessage || "Something went wrong. Please try again."}
+                </span>
+              )}
+            </p>
+          </form>
+
+          <dl className="mt-10 grid gap-6 border-t border-ink pt-8 sm:grid-cols-2">
+            <div>
+              <dt className="label text-ink-soft">Email</dt>
+              <dd className="mt-1">
+                <a
+                  href={`mailto:${data.email}`}
+                  className="inline-flex min-h-11 items-center font-mono text-small"
+                >
+                  <span className="drawn-link">{data.email}</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="label text-ink-soft">Location</dt>
+              <dd className="mt-1 flex min-h-11 items-center font-mono text-small">
+                {data.location}
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
+
+        <div className="hidden items-center justify-end lg:col-span-4 lg:flex">
+          <Chevron fill="ink" echoes={3} className="w-full max-w-sm" />
+        </div>
       </div>
     </section>
+  );
+}
+
+function Field({
+  label,
+  htmlFor,
+  children,
+}: {
+  label: string;
+  htmlFor: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label htmlFor={htmlFor} className="label mb-2 block text-ink">
+        {label}
+      </label>
+      {children}
+    </div>
   );
 }
 
