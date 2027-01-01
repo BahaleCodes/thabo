@@ -27,6 +27,7 @@ async function fetchRepo(repo: ProjectRepo): Promise<FeaturedRepo> {
     const data = (await res.json()) as GitHubRepoResponse;
     return {
       slug: repo.slug,
+      name: repo.name ?? repo.slug,
       blurb: repo.blurb,
       tags: repo.tags,
       liveUrl: repo.liveUrl,
@@ -41,6 +42,7 @@ async function fetchRepo(repo: ProjectRepo): Promise<FeaturedRepo> {
     );
     return {
       slug: repo.slug,
+      name: repo.name ?? repo.slug,
       blurb: repo.blurb,
       tags: repo.tags,
       liveUrl: repo.liveUrl,

@@ -5,7 +5,7 @@ const resumeData: ResumeData = {
     name: "Thabo Mponya",
     title: "Azure Administrator & Software Engineer",
     tagline:
-      "Azure administration and software engineering across C#/.NET and TypeScript — growing into systems architecture.",
+      "Azure administration and full-stack software engineering across C#/.NET, Vue.js and React/TypeScript — growing into systems architecture.",
     image: "thabo-mponya.jpg",
     email: "mollo.t.mponya@gmail.com",
     phone: "0795208970",
@@ -34,9 +34,9 @@ const resumeData: ResumeData = {
   about: {
     heading: "Philosophy & approach",
     paragraphs: [
-      "I'm an Azure administrator and software engineer. Day to day I keep cloud environments reliable, secure, and cost-aware, and I build the applications that run on them in C#/.NET, JavaScript/TypeScript, and Flutter.",
-      "My focus is the craft of engineering: writing clear, maintainable code, automating the boring parts, and understanding the business context before I reach for a solution. I'm deliberately growing toward systems architecture — designing for resilience and growth, not just the next feature.",
-      "I care about mentoring, engineering cultures rooted in ownership, and translating technical decisions into outcomes stakeholders can rally behind.",
+      "I'm an Azure administrator and full-stack software engineer, currently a Senior Software Developer at Just Client Consulting. I keep Azure environments reliable, secure and cost-aware as a certified Azure Administrator Associate (AZ-104), and I build the applications that run on them: C#/.NET (ASP.NET Core) backends and RESTful APIs with Vue.js and React/TypeScript frontends.",
+      "My focus is the craft of engineering: clean architecture, SOLID principles, reusable components, and understanding the business requirement before I reach for a solution. Over five years I grew from Junior to Senior Intermediate, and I'm now working toward systems architecture with AZ-305 and AZ-500.",
+      "I care about growing the people around me. Across three intern cohorts I trained 13 interns who went on to become Junior Developers, Testers and Business Analysts, teaching code review, bug logging, Azure DevOps workflows and professional work ethic.",
     ],
     // One lowercase word per paragraph, shown large beside it.
     pillars: ["build", "architect", "mentor"],
@@ -49,41 +49,48 @@ const resumeData: ResumeData = {
     milestones: [
       {
         phase: "Foundation",
-        role: "Software Developer",
+        role: "Full-Stack Software Developer",
         organization: "Bahale Codes Software",
-        period: "2020 - 2021",
+        period: "Oct 2020 – Apr 2021",
         summary:
-          "Built full-stack web applications for clients, establishing a strong foundation in JavaScript ecosystems, client communication, and end-to-end delivery.",
+          "Built full-stack solutions for web and desktop platforms, improving UI/UX and delivery speed for clients.",
         highlights: [
-          "Delivered production web applications for multiple clients",
-          "Built a strong foundation across the full delivery lifecycle",
+          "Developed RESTful APIs and database-backed systems with Django, PostgreSQL and MERN-stack components",
+          "Produced high-fidelity Figma prototypes and UI designs to speed up development",
         ],
       },
       {
         phase: "Growth",
-        role: "Software Developer",
+        role: "Software Engineer",
         organization: "Digital Solution Foundry",
-        period: "2022 - Present",
+        period: "May 2021 – May 2026",
         summary:
-          "Evolved from feature development into systems thinking - designing application architectures, mentoring junior developers, and driving technical decisions across projects.",
+          "Promoted four times, from Junior to Senior Intermediate, while building web and mobile applications with C#/.NET, SQL Server, Vue.js and Flutter.",
         highlights: [
-          "Administer and maintain Azure cloud environments and CI/CD pipelines",
-          "Build and ship applications in C#/.NET, JavaScript, Flutter, Vue.js, and TypeScript",
-          "Lead technical initiatives and mentor junior developers",
+          "Designed and consumed RESTful APIs connecting backend services to component-based frontends",
+          "Known for reliable delivery: fixes held through QA and were rarely reopened",
+          "Administered and maintained the team's Azure cloud environments and CI/CD pipelines after earning AZ-104",
+          "Trained 3 intern cohorts, developing 13 interns into Junior Developers, Testers and Business Analysts",
         ],
       },
       {
-        phase: "Education",
-        role: "BSc Information Technology",
-        organization: "North-West University",
-        period: "Graduated 2022",
+        phase: "Now",
+        role: "Senior Software Developer",
+        organization: "Just Client Consulting",
+        period: "Aug 2026 – Present",
         summary:
-          "Formal education in computer science fundamentals, object-oriented design, and software engineering principles.",
+          "Delivering full-stack software for consultancy clients on C#/.NET backends and modern JavaScript frontends.",
         highlights: [
-          "Standard Bank Tech Impact Hackathon participant",
-          "Cisco DevNet certified instructor",
+          "Turn client business requirements into technical designs, estimates and production-ready features",
+          "Work directly with client stakeholders and internal teams across the full project lifecycle",
         ],
       },
+    ],
+    credentials: [
+      { label: "Degree", detail: "BSc Information Technology, North-West University" },
+      { label: "Microsoft Azure", detail: "Fundamentals (AZ-900) and Administrator Associate (AZ-104)" },
+      { label: "In progress", detail: "AZ-305 Solutions Architect and AZ-500 Security Engineer" },
+      { label: "Additional", detail: "Cisco DevNet Associate, Ethical Hacking (Udemy), MERN Stack Deployment" },
     ],
   },
   expertise: {
@@ -93,25 +100,25 @@ const resumeData: ResumeData = {
         title: "Azure Administration & Cloud",
         description:
           "Administering Azure environments for reliability, security, and cost efficiency — resources, identity, and delivery pipelines.",
-        skills: ["Azure Administration", "Identity & Access", "Azure DevOps", "CI/CD Pipelines"],
+        skills: ["Azure Administration", "AZ-104 & AZ-900", "Identity & Access", "Azure DevOps", "CI/CD Pipelines", "Docker", "Linux"],
       },
       {
-        title: "Software Engineering",
+        title: "Backend & data",
         description:
-          "Building backends and APIs in C#/.NET and reactive frontends in JavaScript/TypeScript and Flutter across modern web stacks.",
-        skills: ["C# .NET", "JavaScript", "TypeScript", "React", "Vue.js", "Node.js", "Flutter"],
+          "ASP.NET Core services and RESTful APIs over relational and document databases, built to be secure and maintainable.",
+        skills: ["C# .NET", "ASP.NET Core", "Node.js", "Django", "Laravel", "SQL Server", "PostgreSQL", "MongoDB"],
       },
       {
-        title: "Systems & Architecture",
+        title: "Frontend & mobile",
         description:
-          "Growing into systems architecture: designing maintainable, scalable systems and sound API and data models.",
-        skills: ["System Design", "API Architecture", "Database Design", "Performance"],
+          "Component-based interfaces in Vue.js and React/TypeScript, mobile apps in Flutter, and Figma prototypes to agree the UI early.",
+        skills: ["Vue.js", "React", "TypeScript", "Next.js", "Flutter", "HTML5 / CSS3", "Figma"],
       },
       {
-        title: "Engineering Practice",
+        title: "Architecture & practice",
         description:
-          "Raising team quality through code review, mentorship, agile delivery, and AI-assisted, spec-driven development.",
-        skills: ["Code Review", "Technical Mentorship", "Agile Delivery", "Spec-Driven Development"],
+          "Clean architecture and SOLID design across the full project lifecycle, plus mentoring that grows junior talent.",
+        skills: ["Clean Architecture", "SOLID", "Design Patterns", "Agile Delivery", "Code Review", "Mentorship"],
       },
     ],
   },
@@ -126,41 +133,70 @@ const resumeData: ResumeData = {
   },
   projects: {
     heading: "Featured work",
+    // `slug` is the GitHub repo name (used for the API lookup); `name` is what's shown.
     repos: [
       {
-        slug: "Julius",
+        slug: "ClinicOS",
+        name: "BabyBlue",
         blurb:
-          "Privacy-first personal-finance PWA — tracks bills, debts, subscriptions and income, and imports FNB/ABSA bank-statement PDFs (even scanned or password-protected) to reconcile spending automatically. Offline-capable and installable, with optional AI financial check-ins.",
-        tags: ["Next.js", "TypeScript", "Supabase", "PWA", "AI"],
-        liveUrl: "https://julius-omega.vercel.app",
+          "Mobile-first patient queue app, formerly ClinicOS. Patients scan a QR code to join a clinic's walk-in queue and track their live position in real time, with no login.",
+        tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+        liveUrl: "https://clinic-os-ui.vercel.app/",
       },
       {
         slug: "apex_motus",
+        name: "Apex Motus",
         blurb:
-          "Production corporate holding-company site on Next.js 14, with serverless route handlers powering contact email and an AI diagnostics tool built on the OpenAI Responses API.",
-        tags: ["Next.js", "TypeScript", "OpenAI", "Serverless"],
-        liveUrl: "https://apex-motus.vercel.app",
+          "Corporate holding-company website with serverless contact handling and AI-assisted diagnostics on the OpenAI API.",
+        tags: ["Next.js", "TypeScript", "Tailwind", "OpenAI"],
+        liveUrl: "https://apexmotus.co.za/",
+      },
+      {
+        slug: "prdf-lms",
+        name: "PRDF",
+        blurb:
+          "Learning management system with separate client and admin portals, backed by an ASP.NET Core Clean Architecture API and Supabase with row-level security.",
+        tags: ["React", "TypeScript", "ASP.NET Core", "Supabase"],
+        liveUrl: "https://prdf-lms.vercel.app/",
+      },
+      {
+        slug: "tsebo_IQ",
+        name: "tseboIQ",
+        blurb:
+          "AI-assisted talent-intelligence platform for South African job seekers, with three-layer job matching: keyword, weighted scoring and OpenAI embeddings.",
+        tags: ["React", "Vite", "Supabase", "OpenAI"],
+        liveUrl: "https://tseboiq.netlify.app/",
+      },
+      {
+        slug: "Julius",
+        blurb:
+          "Offline-first, installable PWA for personal budgeting in ZAR, with a safe-to-spend dashboard, bank-statement import and optional cloud sync.",
+        tags: ["Next.js", "TypeScript", "Supabase", "PWA"],
+        liveUrl: "https://julius-omega.vercel.app/dashboard",
       },
       {
         slug: "scanYa",
+        name: "ScanYa",
         blurb:
-          "Booking-first platform built as a monorepo over PostgreSQL — asset listing, availability lookup by asset and date, and conflict-checked booking requests with owner-side management.",
-        tags: ["TypeScript", "PostgreSQL", "Monorepo", "REST"],
-        liveUrl: "https://scan-ya-api.vercel.app",
+          "Booking-first event and asset platform with QR-led discovery, availability lookup, conflict-checked booking requests and owner approval flows.",
+        tags: ["React", "TypeScript", "Node.js", "Express"],
+        liveUrl: "https://scanya.vercel.app/",
       },
       {
-        slug: "ClinicOS",
+        slug: "phiri",
+        name: "Phiri",
         blurb:
-          "Healthcare management system centred on patient queue and appointment management, with a companion admin portal for clinic staff.",
-        tags: ["TypeScript", "Next.js", "Healthcare"],
-        liveUrl: "https://clinic-os-ui.vercel.app",
+          "Marketing landing site for a financial-planning service, with a consultation-booking modal and self-hosted assets.",
+        tags: ["Next.js", "React 19", "TypeScript"],
+        liveUrl: "https://phiri-web.vercel.app/",
       },
       {
         slug: "dopest",
+        name: "Dopest Media Production",
         blurb:
-          "Responsive studio site for a photography & media-production brand — a content-driven portfolio with modal gallery and image viewer.",
-        tags: ["Next.js", "TypeScript", "Tailwind"],
-        liveUrl: "https://dopest-phi.vercel.app",
+          "Responsive photography portfolio and booking site with quote requests and animated sections.",
+        tags: ["Next.js", "React 19", "Tailwind CSS 4", "Framer Motion"],
+        liveUrl: "https://dopest-phi.vercel.app/",
       },
     ],
   },

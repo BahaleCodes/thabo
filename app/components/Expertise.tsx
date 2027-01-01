@@ -1,10 +1,10 @@
 "use client";
 
-import { Cloud, Code2, Network, Users, type LucideIcon } from "lucide-react";
+import { Cloud, Code2, Database, Users, type LucideIcon } from "lucide-react";
 import type { ExpertiseData } from "@/app/lib/types";
 import { Reveal, SectionHeader } from "@/app/components/ui";
 
-const icons: LucideIcon[] = [Cloud, Code2, Network, Users];
+const icons: LucideIcon[] = [Cloud, Database, Code2, Users];
 
 function Expertise({ data }: { data: ExpertiseData }) {
   if (!data) return null;

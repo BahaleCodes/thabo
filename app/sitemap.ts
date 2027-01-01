@@ -5,7 +5,7 @@ const SITE_URL =
 
 // Bumped by hand when the page's content actually changes. Using `new Date()`
 // here would stamp every crawl with "just now", which Google learns to ignore.
-const LAST_MODIFIED = new Date("2026-10-29");
+const LAST_MODIFIED = new Date("2027-01-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

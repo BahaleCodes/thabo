@@ -29,7 +29,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tmponya.vercel.app
 const TITLE =
   "Thabo Mponya | Azure Administrator & Software Engineer";
 const DESCRIPTION =
-  "Thabo Mponya — a Johannesburg-based Azure administrator and software engineer (C#/.NET, JavaScript/TypeScript), growing into systems architecture.";
+  "Thabo Mponya — a Johannesburg-based Azure administrator (AZ-104) and full-stack software engineer (C#/.NET, Vue.js, React/TypeScript), Senior Software Developer at Just Client Consulting.";
 // The portrait is ALSO rendered as a real <img> in Hero.tsx at this exact path.
 // That is what makes it eligible for Google Images — structured data and og:image
 // alone are never indexed as pictures. Keep these three in sync: the <img> src,
@@ -51,9 +51,10 @@ export const metadata: Metadata = {
   applicationName: "Thabo Mponya",
   keywords: [
     "Thabo Mponya",
-    "technology leader",
-    "systems architect",
-    "full-stack engineer",
+    "Azure administrator",
+    "full-stack software engineer",
+    "C# .NET developer",
+    "Azure certified developer",
     "Johannesburg software developer",
     "South Africa software engineer",
   ],
@@ -146,17 +147,21 @@ const jsonLd = {
         "@type": "CollegeOrUniversity",
         name: "North-West University",
       },
-      worksFor: { "@type": "Organization", name: "Digital Solution Foundry" },
+      worksFor: { "@type": "Organization", name: "Just Client Consulting" },
       sameAs: resumeData.main.social.map((s) => s.url),
       knowsAbout: [
         "Azure Administration",
         "Cloud Infrastructure",
         "C# .NET",
-        "TypeScript",
-        "JavaScript",
-        "React",
+        "ASP.NET Core",
+        "RESTful API Design",
         "Vue.js",
-        "Systems Architecture",
+        "React",
+        "TypeScript",
+        "Microsoft Azure",
+        "SQL Server",
+        "PostgreSQL",
+        "Clean Architecture",
       ],
     },
     {

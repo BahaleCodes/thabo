@@ -42,7 +42,7 @@ function Journey({ data }: { data: JourneyData }) {
           index="02"
           label="Journey"
           heading={data.heading}
-          lead="From client delivery to cloud administration, and onward to systems architecture."
+          lead="From client delivery to senior consulting, with systems architecture next."
         />
 
         {/* Desktop rail */}
@@ -152,6 +152,28 @@ function Journey({ data }: { data: JourneyData }) {
             ) : null
           )}
         </Reveal>
+        )}
+
+        {data.credentials?.length > 0 && (
+          <Reveal className="mt-20 lg:mt-28">
+            <div className="grid gap-8 lg:grid-cols-12">
+              <h3 className="label text-ink lg:col-span-4">Education &amp; certifications</h3>
+              <dl className="border-t border-ink lg:col-span-8">
+                {data.credentials.map((credential, i) => (
+                  <div
+                    key={credential.label}
+                    className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[3rem_12rem_1fr] sm:gap-4"
+                  >
+                    <span aria-hidden="true" className="label hidden pt-0.5 text-ink-soft sm:block">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <dt className="label pt-0.5 text-ink-soft">{credential.label}</dt>
+                    <dd className="text-base text-ink">{credential.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
         )}
       </div>
     </section>

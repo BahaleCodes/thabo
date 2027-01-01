@@ -74,6 +74,36 @@ function Illustration({ variant }: { variant: number }) {
       <rect x={235} y={105} width={95} height={55} fill={LIME} {...common} />
       <path d="M70 160 L130 100 L170 140 L220 90" fill="none" {...common} />
     </g>,
+    // Stacked layers, the top one highlighted.
+    <g key="layers">
+      {[0, 1, 2, 3].map((i) => (
+        <rect
+          key={i}
+          x={110 + i * 14}
+          y={50 + i * 26}
+          width={180}
+          height={44}
+          fill={i === 0 ? LIME : "#ECECDF"}
+          {...common}
+          stroke={i === 3 ? GREY : INK}
+        />
+      ))}
+    </g>,
+    // Match rings converging on one point.
+    <g key="rings">
+      {[70, 50, 30].map((r, i) => (
+        <circle key={r} cx={200} cy={100} r={r} fill="none" {...common} stroke={i === 0 ? GREY : INK} />
+      ))}
+      <circle cx={200} cy={100} r={10} fill={LIME} {...common} />
+      <line x1={60} y1={100} x2={130} y2={100} {...common} />
+      <line x1={270} y1={100} x2={340} y2={100} {...common} stroke={GREY} />
+    </g>,
+    // Rising steps.
+    <g key="steps">
+      <path d="M60 170 H120 V140 H180 V110 H240 V80 H300 V50 H340" fill="none" {...common} />
+      <rect x={240} y={80} width={60} height={90} fill={LIME} {...common} />
+      <line x1={60} y1={170} x2={340} y2={170} {...common} stroke={GREY} />
+    </g>,
   ];
   return (
     <svg viewBox="0 0 400 200" aria-hidden="true" className="h-full w-full">
@@ -128,7 +158,7 @@ function Projects({
                     </p>
 
                     <h3 className="mt-6 break-words font-display text-stage font-extrabold">
-                      {repo.slug}
+                      {repo.name}
                     </h3>
 
                     <p className="mt-5 text-[1.0625rem] leading-[1.625] text-ink-soft">
@@ -149,11 +179,11 @@ function Projects({
                     <div className="mt-auto flex flex-wrap gap-x-8 pt-8">
                       <TextAction href={repo.liveUrl} external>
                         View live site
-                        <span className="sr-only"> for {repo.slug}</span>
+                        <span className="sr-only"> for {repo.name}</span>
                       </TextAction>
                       <TextAction href={repo.githubUrl} external>
                         Source on GitHub
-                        <span className="sr-only"> for {repo.slug}</span>
+                        <span className="sr-only"> for {repo.name}</span>
                       </TextAction>
                     </div>
                   </div>

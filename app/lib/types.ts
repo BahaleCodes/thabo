@@ -33,9 +33,15 @@ export interface Milestone {
   highlights: string[];
 }
 
+export interface Credential {
+  label: string;
+  detail: string;
+}
+
 export interface JourneyData {
   heading: string;
   milestones: Milestone[];
+  credentials: Credential[];
 }
 
 export interface ExpertiseDomain {
@@ -57,6 +63,7 @@ export interface AiData {
 
 export interface ProjectRepo {
   slug: string;
+  name?: string;
   blurb: string;
   tags: string[];
   liveUrl: string;
@@ -70,6 +77,7 @@ export interface ProjectsData {
 // Curated repo enriched with live GitHub metadata at build time.
 export interface FeaturedRepo {
   slug: string;
+  name: string;
   blurb: string;
   tags: string[];
   liveUrl: string;
